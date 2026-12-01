@@ -1,0 +1,72 @@
+<style>
+    body {
+        margin: 0;
+        font-family: sans-serif;
+    }
+
+    .site-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        /* ① */
+        padding: 12px 24px;
+        background: #0b2545;
+    }
+
+    .site-header ul {
+        /* ② */
+        display: flex;
+        gap: 24px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .site-header a {
+        color: #fff;
+        text-decoration: none;
+    }
+
+    .benefits {
+        /* ③ */
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        padding: 24px;
+    }
+
+    .benefit {
+        /* ④ */
+        flex: 1 1 240px;
+        border: 1px solid #d0d7e2;
+        border-radius: 12px;
+        padding: 20px;
+    }
+</style>
+
+<header class="site-header">
+    <a class="logo" href="#">Demo Bank</a>
+    <nav>
+        <ul>
+            <li><a href="#benefits">權益</a></li>
+            <li><a href="#apply">申辦</a></li>
+            <li><a href="#faq">常見問題</a></li>
+        </ul>
+    </nav>
+</header>
+<main>
+    <section class="benefits" id="benefits">
+        <article class="benefit">
+            <h2>國內 2% 回饋</h2>
+            <p>不限通路。</p>
+        </article>
+        <article class="benefit">
+            <h2>海外 3% 回饋</h2>
+            <p>含線上消費，每月上限 800 元。</p>
+        </article>
+        <article class="benefit">
+            <h2>首刷禮 500 元</h2>
+            <p>核卡 30 天內。</p>
+        </article>
+    </section>
+</main>
