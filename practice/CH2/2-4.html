@@ -1,0 +1,121 @@
+<style>
+    .face {
+        padding: 8px 14px;
+        border: 2px solid #d0d7e2;
+        border-radius: 8px;
+        background: #fff;
+        cursor: pointer;
+    }
+
+    .face.is-active {
+        border-color: #0b2545;
+        background: #dde9f0;
+    }
+</style>
+<div class="faces">
+    <button class="face is-active" data-face="經典藍">經典藍</button>
+    <button class="face" data-face="玫瑰金">玫瑰金</button>
+    <button class="face" data-face="極光黑">極光黑</button>
+</div>
+<p>
+    你選的卡面：
+    <b id="chosen">經典藍</b>
+</p>
+<script>
+    const faces = document.querySelector(".faces");
+    const chosen = document.querySelector("#chosen");
+    faces.addEventListener("click", (e) => {
+        const face = e.target.closest(".face");
+        if (!face) return;
+        faces
+            .querySelectorAll(".face")
+            .forEach((a) => a.classList.remove("is-active"));
+        face.classList.add("is-active");
+        const chosen = document.querySelector("#chosen");
+        chosen.textContent = face.dataset.face;
+    });
+    // 在 .faces 掛一個 click 監聽器：
+    // 1. 用 e.target.closest(".face") 找到點到的按鈕，沒點到就 return
+    // 2. 把所有按鈕的 is-active 拿掉，再加到點到的按鈕上
+    // 3. 把 #chosen 的文字改成按鈕的 data-face
+</script>
+
+
+
+
+
+
+
+<form id="add-form">
+    <label for="fav">收藏的專案</label>
+    <input id="fav">
+    <button>加入</button>
+</form>
+<ul id="list">
+    <li>react <button class="delete">刪除</button></li>
+</ul>
+<script>
+    const form = document.querySelector("#add-form");
+    const input = document.querySelector("#fav");
+    const list = document.querySelector("#list");
+
+    form.addEventListener("submit", e => {
+        e.preventDefault();
+        const li = document.createElement("li");
+        li.textContent = input.value;
+        const button = document.createElement("button");
+        button.textContent = "刪除";
+        button.className = "delete";
+        li.append(button);
+        list.append(li);
+        input.value = "";
+    });
+
+    list.addEventListener("click", (e) => {
+        const btn = e.target.closest(".delete");
+        if (btn) btn.closest("li").remove();
+    })
+</script>
+
+
+
+
+
+
+
+<label for="q">搜尋專案</label>
+<input id="q" type="search" />
+<p id="count"></p>
+<ul id="list2"></ul>
+<script>
+    const repos = [
+        { name: "react", stars: 230000 },
+        { name: "vite", stars: 70000 },
+        { name: "redux", stars: 61000 },
+        { name: "<b>hack</b>", stars: 1 },
+    ];
+
+    function render(type = "") {
+        let c = 0;
+        const list = document.querySelector("#list2");
+        list.replaceChildren();
+        repos.forEach((r) => {
+            if (r.name.includes(type.toLowerCase()) || type === "") {
+                const li = document.createElement("li");
+                li.className = "repo";
+                li.textContent = r.name + " ★ " + r.stars.toLocaleString();
+                c++;
+                list.append(li);
+            }
+        });
+        const count = document.querySelector("#count");
+        count.textContent = "共 " + c + " 筆";
+    }
+
+    render();
+
+    const input2 = document.querySelector("#q");
+    input2.addEventListener("input", (e) => {
+        render(input2.value);
+    });
+</script>
